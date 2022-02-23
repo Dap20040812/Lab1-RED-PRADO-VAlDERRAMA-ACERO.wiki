@@ -15,11 +15,54 @@
 
 ## Step 3: Configure the PC
 
-En forma semejante, en el PC se seleccionó en el Desktop la configuración IP. Luego de esto seleccionamos el botón de DCHP que proporciono una dirección IPv4 el cual permitió que Pepito conectara los dispositivos a la web. Finalmente, para Verificar que la PC haya recibido una dirección IPv4 digitamos en el terminal ipconfig.[4]
+>En forma semejante, en el PC se seleccionó en el Desktop la configuración IP. Luego de esto seleccionamos el botón de DCHP que proporciono una dirección IPv4 el cual permitió que Pepito conectara los dispositivos a la web. Finalmente, para Verificar que la PC haya recibido una dirección IPv4 digitamos en el terminal ipconfig.[4]
 
 ![image](https://user-images.githubusercontent.com/78450717/154823983-5abb2971-ed3a-41c6-93ef-aba79840e307.png)
 ![image](https://user-images.githubusercontent.com/78450717/154823986-2310873d-2f87-45de-936f-a1c942574450.png)
 
 
 ## Step 4: Configure the Internet cloud
+
+>Para realizar es proceso de configurar el internet cloud se debe empezar instalando los módulos de red correspondientes, para este caso deberemos instalar los siguientes módulos de red:
+>* PT-CLOUD-NM-1CX: servicio de conexión del modem
+>* PT-CLOUD-NM-1CFE: Conexión de cable ethernet
+
+>Para esto se deberá primero apagar los dispositivos y agregar los módulos correspondientes.[5]
+
+![image](https://user-images.githubusercontent.com/78450717/155411489-672c7458-cb97-45ba-bf6c-e22aa889909c.png)
+
+>Para continuar debemos identificar los puertos de origen y de llegada, para esto abrimos la la configuración de la nube en la sección de config y seleccionamos con entrada el cable coaxial y se llegada el de ethernet. 
+>Para la llegada debemos verificar la entrada del proveedor por lo cual en la intefarce de ethernet debemos verificar que se encuentre en cable.
+
+![image](https://user-images.githubusercontent.com/78450717/155411688-c58321c3-1023-4ba7-a9e6-66f78439f48e.png)
+![image](https://user-images.githubusercontent.com/78450717/155411698-e8ac4837-9f84-4912-909d-199926613109.png)
+
+
 ## Step 5: Configure the Cisco.com server
+
+>Para realizar la configuración de server debemos empezar la configuración de un DHCP server[6], para esto vamos a la conjuración de servicios del server y aplicamos los siguientes datos 
+>* Encender el DHCP service
+>* Pool name: DHCPpoo
+>* Default Gateway: 208.67.220.220
+>* DNS Server: 208.67.220.220
+>* Starting IP Address: 208.67.220.1
+>* Subnet Mask 255.255.255.0
+>* Maximum number of Users: 50
+
+![image](https://user-images.githubusercontent.com/78450717/155412073-f390a279-6ece-4eba-9009-073ba6f49c85.png)
+
+>Para finalizar la configuración del server debemos hacer las configuraciones globales y de las interfaces de fastEthernet
+>**Configuraciones globales **
+>* Select Static
+>* Gateway: 208.67.220.1
+>* DNS Server: 208.67.220.220
+>**fastEthernet**
+>* IP Address: 208.67.220.220
+>* Seleccionar la configuración IP Static 
+>* Subnet Mask: 255.255.255.0
+
+![image](https://user-images.githubusercontent.com/78450717/155412333-df858fca-0003-4feb-bcbd-d26260b4a93d.png)
+![image](https://user-images.githubusercontent.com/78450717/155412368-2fd834d7-c418-4556-ae9c-1dbab43eb00c.png)
+
+
+
