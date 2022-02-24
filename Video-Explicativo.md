@@ -1,5 +1,5 @@
 # Video Explicativo Lab # 1
 
-[Video Link](https://youtu.be/ge6Dq9JpU6M)
+[Video Link](https://youtu.be/gY_dE-GaQ-U)
 
 
